@@ -1,325 +1,492 @@
-# Java Mockito Complete Guide
+# Topic 01 — Testing Fundamentals
 
-A complete learning and practical implementation guide for **Mockito, JUnit 5, and Unit Testing** using Java.
-
-The objective of this repository is to understand Java testing fundamentals, write maintainable unit tests, isolate dependencies using Mockito, and implement real-world testing scenarios with Spring Boot.
-
----
-
-## Table of Contents
-
-1. [About the Project](#1-about-the-project)
-2. [Learning Objectives](#2-learning-objectives)
-3. [Technology Stack](#3-technology-stack)
-4. [Prerequisites](#4-prerequisites)
-5. [Learning Roadmap](#5-learning-roadmap)
-6. [Repository Structure](#6-repository-structure)
-7. [Practical Projects](#7-practical-projects)
-8. [Learning Approach](#8-learning-approach)
-9. [Progress Tracker](#9-progress-tracker)
-10. [Getting Started](#10-getting-started)
-11. [References](#11-references)
+**Repository:** Java Mockito Complete Guide  
+**Topic:** 01 — Testing Fundamentals  
+**Level:** Beginner  
+**Status:** In Progress  
+**Prerequisites:** Basic Java Programming
 
 ---
 
-## 1. About the Project
+## 1. What is Software Testing?
 
-This repository provides a structured guide to learning Mockito and Java unit testing from beginner to advanced level.
+Software Testing ek process hai jisme hum verify karte hain ki application expected behaviour ke according kaam kar rahi hai ya nahi.
 
-It covers testing fundamentals, JUnit 5, Mockito annotations, mocking, stubbing, verification, argument matchers, argument captors, spies, advanced mocking techniques, and Spring Boot testing.
+Iska main objective application mein bugs identify karna aur software quality ensure karna hai.
 
-The repository combines theoretical explanations with practical Java examples and real-world application scenarios.
+### Example
 
-**Main Focus:**
+Java method:
 
-- Understanding Unit Testing fundamentals.
-- Learning JUnit 5.
-- Understanding Mockito architecture and concepts.
-- Writing isolated unit tests.
-- Mocking external dependencies.
-- Testing Spring Boot service layers.
-- Handling exceptions and edge cases.
-- Preparing for Java Developer interviews.
+```java
+public int add(int a, int b) {
+    return a + b;
+}
+```
 
----
+Expected behaviour:
 
-## 2. Learning Objectives
+- Input: 10, 20
+- Expected Output: 30
+- Actual Output: 30
 
-After completing this repository, you should be able to:
-
-1. Understand software testing fundamentals.
-2. Write unit tests using JUnit 5.
-3. Create mock objects using Mockito.
-4. Inject mock dependencies into classes under test.
-5. Configure method behaviour using stubbing.
-6. Verify method interactions.
-7. Use argument matchers and argument captors.
-8. Understand the difference between Mock and Spy.
-9. Handle exceptions in unit tests.
-10. Write advanced Mockito test cases.
-11. Test Spring Boot service classes.
-12. Implement real-world testing scenarios.
-13. Follow unit testing best practices.
-14. Answer Mockito and JUnit interview questions confidently.
+Agar actual output expected output ke equal hai, test pass hoga.
 
 ---
 
-## 3. Technology Stack
+## 2. Why Do We Need Software Testing?
 
-| Technology | Version |
-|---|---|
-| Java | 21 |
-| Maven | 3.9+ |
-| JUnit | 5 |
-| Mockito | 5.x |
-| Spring Boot | 4.x |
-| AssertJ | Compatible latest |
-| Git | Latest |
+Software testing ke important benefits:
 
-*Exact dependency versions will be finalized in the Maven project according to compatibility requirements.*
+1. Bugs ko early identify karna.
+2. Application reliability improve karna.
+3. Existing functionality ko protect karna.
+4. Code changes confidently perform karna.
+5. Production issues reduce karna.
+6. Application quality maintain karna.
+7. Manual repetitive testing reduce karna.
 
----
+### Without Testing
 
-## 4. Prerequisites
+- Bugs production tak pahunch sakte hain.
+- Existing functionality break ho sakti hai.
+- Changes karne mein risk badhta hai.
+- Manual testing par dependency badhti hai.
 
-Before starting this guide, basic knowledge of the following concepts is recommended:
+### With Automated Testing
 
-- Core Java
-- OOP Concepts
-- Classes and Objects
-- Interfaces
-- Exception Handling
-- Collections Framework
-- Java 8+ Features
-- Maven Fundamentals
-- Spring Boot Basics
-- Dependency Injection
+- Bugs early detect hote hain.
+- Repeated tests automatically execute hote hain.
+- Regression issues reduce hote hain.
+- Code quality improve hoti hai.
 
 ---
 
-## 5. Learning Roadmap
+## 3. Types of Software Testing
 
-| # | Topic | Status |
-|---|---|---|
-| 01 | Testing Fundamentals | In Progress |
-| 02 | JUnit 5 Fundamentals | Not Started |
-| 03 | Mockito Introduction | Not Started |
-| 04 | Mockito Setup | Not Started |
-| 05 | Mock and InjectMocks | Not Started |
-| 06 | Stubbing | Not Started |
-| 07 | Verification | Not Started |
-| 08 | Argument Matchers | Not Started |
-| 09 | Argument Captor | Not Started |
-| 10 | Spy vs Mock | Not Started |
-| 11 | Advanced Mockito | Not Started |
-| 12 | Spring Boot Testing | Not Started |
-| 13 | Real-World Scenarios | Not Started |
-| 14 | Best Practices | Not Started |
-| 15 | Mockito Interview Questions | Not Started |
+### 3.1 Unit Testing
 
----
+Unit Testing mein application ke smallest testable components, jaise individual methods ya classes, ko independently test kiya jata hai.
 
-## 6. Repository Structure
+**Example:**
+
+```java
+public class Calculator {
+
+    public int add(int a, int b) {
+        return a + b;
+    }
+}
+```
+
+Test:
+
+```java
+@Test
+void shouldAddTwoNumbers() {
+
+    Calculator calculator = new Calculator();
+
+    int result = calculator.add(10, 20);
+
+    assertEquals(30, result);
+}
+```
+
+**Key Points:**
+
+- Individual method ya class test hoti hai.
+- Dependencies ko isolate kiya ja sakta hai.
+- Execution fast hota hai.
+- JUnit testing ke liye use hota hai.
+- Mockito dependencies mock karne ke liye use hota hai.
+
+### 3.2 Integration Testing
+
+Integration Testing mein multiple components ke beech interaction verify kiya jata hai.
+
+**Example:**
 
 ```text
-java-mockito-complete-guide/
-│
-├── README.md
-│
-├── 01-testing-fundamentals/
-│   └── README.md
-│
-├── 02-junit5-fundamentals/
-│   └── README.md
-│
-├── 03-mockito-introduction/
-│   └── README.md
-│
-├── 04-mockito-setup/
-│   └── README.md
-│
-├── 05-mock-and-injectmocks/
-│   └── README.md
-│
-├── 06-stubbing/
-│   └── README.md
-│
-├── 07-verification/
-│   └── README.md
-│
-├── 08-argument-matchers/
-│   └── README.md
-│
-├── 09-argument-captor/
-│   └── README.md
-│
-├── 10-spy-vs-mock/
-│   └── README.md
-│
-├── 11-advanced-mockito/
-│   └── README.md
-│
-├── 12-spring-boot-testing/
-│   └── README.md
-│
-├── 13-real-world-scenarios/
-│   └── README.md
-│
-├── 14-best-practices/
-│   └── README.md
-│
-├── 15-mockito-interview-questions/
-│   └── README.md
-│
-└── practical-projects/
-    └── README.md
+OrderService
+     |
+OrderRepository
+     |
+PostgreSQL Database
 ```
 
----
+Yahan verify karenge ki OrderService aur OrderRepository properly interact kar rahe hain ya nahi.
 
-## 7. Practical Projects
+**Key Points:**
 
-Theoretical knowledge ke saath practical implementation bhi cover ki jayegi.
+- Multiple components test hote hain.
+- Actual database use ho sakta hai.
+- Testcontainers use kiya ja sakta hai.
+- Unit testing se execution generally slower hota hai.
 
-### Project 01 — Calculator Testing
+### 3.3 Functional Testing
 
-Concepts:
-- JUnit 5
-- Assertions
-- Basic unit testing
-- Positive and negative scenarios
+Functional Testing verify karti hai ki application business requirements ke according kaam kar rahi hai ya nahi.
 
-### Project 02 — User Management Testing
+**Example:**
 
-Concepts:
-- Service layer testing
-- Repository mocking
-- Dependency injection
-- Exception handling
+- User login kar pa raha hai.
+- Product successfully add ho raha hai.
+- Order successfully create ho raha hai.
+- Payment properly process ho raha hai.
 
-### Project 03 — Order Management Testing
+### 3.4 Regression Testing
 
-Concepts:
-- Multiple mock dependencies
-- Payment service mocking
-- Inventory validation
-- Argument verification
-- Exception scenarios
+Regression Testing verify karti hai ki new code changes ke baad existing functionality break to nahi hui.
 
-### Project 04 — Spring Boot Service Testing
+**Example:**
 
-Concepts:
-- Spring Boot testing
-- Mockito integration
-- Service layer unit tests
-- Repository interaction
-- Business logic verification
+Order module mein new discount functionality add ki.
 
----
+Ab verify karna hai:
 
-## 8. Learning Approach
+- Existing order creation working hai.
+- Existing payment functionality working hai.
+- Existing calculation functionality working hai.
 
-Each topic will follow a structured learning approach:
+### 3.5 End-to-End Testing
 
-1. Concept Explanation
-2. Why Do We Need It?
-3. Internal Working
-4. Syntax and Annotations
-5. Java Code Examples
-6. Line-by-Line Explanation
-7. Real-World Scenarios
-8. Positive and Negative Test Cases
-9. Common Mistakes
-10. Troubleshooting
-11. Interview Questions and Answers
-12. Hands-on Exercises
-13. Completion Checklist
+End-to-End Testing complete application workflow verify karti hai.
+
+**Example:**
+
+```text
+Login
+  |
+Product Selection
+  |
+Add to Cart
+  |
+Checkout
+  |
+Payment
+  |
+Order Confirmation
+```
+
+Isme complete user journey verify hoti hai.
 
 ---
 
-## 9. Progress Tracker
+## 4. Manual Testing vs Automation Testing
 
-**Status Definitions:**
+| Manual Testing | Automation Testing |
+|---|---|
+| Human executes test cases | Scripts execute test cases |
+| Repetitive execution takes time | Repeated execution is faster |
+| Human error possible | Consistent execution |
+| Coding is not always required | Programming is generally required |
+| Useful for exploratory testing | Useful for repeatable scenarios |
 
-- Not Started — Topic learning has not started.
-- In Progress — Learning or implementation is ongoing.
-- Completed — Documentation, required practical implementation, and verification are completed.
+**Important:** Automation Testing manual testing ko completely replace nahi karti. Dono ki apni importance hai.
 
-| # | Topic | Status |
+---
+
+## 5. Unit Testing vs Integration Testing
+
+| Unit Testing | Integration Testing |
+|---|---|
+| Individual component test | Multiple components test |
+| Dependencies isolated | Real dependencies may be used |
+| Generally fast | Generally slower |
+| Mockito commonly used | Testcontainers / Spring Testing |
+| Focus on individual behaviour | Focus on component interaction |
+
+### Practical Example — Order Management
+
+Application architecture:
+
+```text
+OrderController
+      |
+OrderService
+      |
+OrderRepository
+      |
+PostgreSQL
+```
+
+**Unit Testing:**
+
+- OrderService ko independently test karenge.
+- OrderRepository ko mock karenge.
+- Actual PostgreSQL database ki requirement nahi hogi.
+
+**Integration Testing:**
+
+- OrderService aur OrderRepository ka integration verify karenge.
+- Actual database ya Testcontainers use kar sakte hain.
+
+---
+
+## 6. What is a Test Case?
+
+Test Case ek set of conditions hoti hain jinke through application ka expected behaviour verify kiya jata hai.
+
+### Example
+
+Calculator addition:
+
+| Scenario | Input | Expected Result |
 |---|---|---|
-| 01 | Testing Fundamentals | In Progress |
-| 02 | JUnit 5 Fundamentals | Not Started |
-| 03 | Mockito Introduction | Not Started |
-| 04 | Mockito Setup | Not Started |
-| 05 | Mock and InjectMocks | Not Started |
-| 06 | Stubbing | Not Started |
-| 07 | Verification | Not Started |
-| 08 | Argument Matchers | Not Started |
-| 09 | Argument Captor | Not Started |
-| 10 | Spy vs Mock | Not Started |
-| 11 | Advanced Mockito | Not Started |
-| 12 | Spring Boot Testing | Not Started |
-| 13 | Real-World Scenarios | Not Started |
-| 14 | Best Practices | Not Started |
-| 15 | Mockito Interview Questions | Not Started |
+| Valid addition | 10, 20 | 30 |
+| Zero addition | 0, 10 | 10 |
+| Negative input | -5, 10 | 5 |
+| Both negative | -5, -10 | -15 |
+
+Har scenario ke liye separate test case likha ja sakta hai.
 
 ---
 
-## 10. Getting Started
+## 7. AAA Testing Pattern
 
-### Step 1: Clone Repository
+AAA ka full form hai:
 
-```bash
-git clone https://github.com/shivamvashishthaa/java-mockito-complete-guide.git
+1. Arrange
+2. Act
+3. Assert
+
+Ye testing code ko readable aur structured banata hai.
+
+### Example
+
+```java
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class CalculatorTest {
+
+    @Test
+    void shouldAddTwoNumbers() {
+
+        // Arrange: Prepare test object and input data
+        Calculator calculator = new Calculator();
+
+        // Act: Execute the method under test
+        int result = calculator.add(10, 20);
+
+        // Assert: Verify expected output
+        assertEquals(30, result);
+    }
+}
 ```
 
-### Step 2: Navigate to Project
+### Explanation
 
-```bash
-cd java-mockito-complete-guide
-```
+**Arrange:**
 
-### Step 3: Start Learning
+Test execution ke liye required objects aur data prepare karna.
 
-Begin with:
+**Act:**
 
-[Topic 01 — Testing Fundamentals](01-testing-fundamentals/README.md)
+Jis method ko test karna hai usko execute karna.
 
-Follow the roadmap sequentially.
+**Assert:**
 
----
-
-## 11. References
-
-Official Documentation:
-
-- [Mockito Documentation](https://site.mockito.org/)
-- [Mockito GitHub Repository](https://github.com/mockito/mockito)
-- [JUnit 5 User Guide](https://junit.org/junit5/docs/current/user-guide/)
-- [Spring Boot Documentation](https://docs.spring.io/spring-boot/reference/)
-- [AssertJ Documentation](https://assertj.github.io/doc/)
+Expected result aur actual result compare karna.
 
 ---
 
-## Future Additions
+## 8. Important Testing Terminologies
 
-- Advanced JUnit 5 testing.
-- Mockito advanced techniques.
-- Spring Boot testing strategies.
-- Test coverage and quality analysis.
-- CI/CD integration for automated test execution.
-- Real-world enterprise testing scenarios.
-
----
-
-## Author
-
-**Shivam Vashishtha**
-
-Java Developer | Spring Boot | Microservices | Testing
+| Terminology | Meaning |
+|---|---|
+| Test Case | Individual test scenario |
+| Test Suite | Multiple test cases ka collection |
+| Assertion | Expected result verify karna |
+| Test Fixture | Test execution ke liye required setup |
+| Mock | Test double jo dependency ko simulate karta hai |
+| Stub | Predefined response provide karta hai |
+| Code Coverage | Code ka kitna portion execute hua |
+| Regression Testing | Existing functionality verify karna |
+| Test Runner | Test cases execute karne wala mechanism |
+| Test Lifecycle | Test setup, execution aur cleanup process |
 
 ---
 
-**Repository:** Java Mockito Complete Guide
+## 9. Introduction to Testing Frameworks
 
-**Goal:** Build strong practical knowledge of JUnit 5 and Mockito for enterprise Java application development.
+Java ecosystem mein commonly ye frameworks use hote hain:
+
+### JUnit 5
+
+JUnit 5 Java applications mein unit tests likhne aur execute karne ke liye use hota hai.
+
+Important features:
+
+- `@Test`
+- `@BeforeEach`
+- `@AfterEach`
+- `@BeforeAll`
+- `@AfterAll`
+- `@DisplayName`
+- Assertions
+
+### Mockito
+
+Mockito Java applications mein mock objects create karne aur dependencies isolate karne ke liye use hota hai.
+
+Important features:
+
+- `@Mock`
+- `@InjectMocks`
+- `@Spy`
+- `@Captor`
+- `when()`
+- `thenReturn()`
+- `verify()`
+
+### AssertJ
+
+AssertJ fluent assertions provide karta hai jisse test assertions readable ban jati hain.
+
+**Important distinction:**
+
+- JUnit: Test execution aur assertions.
+- Mockito: Dependency mocking aur interaction verification.
+- AssertJ: Fluent assertions.
+
+---
+
+## 10. Interview Questions and Answers
+
+### Q1. What is Software Testing?
+
+Software Testing is the process of verifying whether an application behaves according to its expected requirements and identifying defects.
+
+### Q2. What is Unit Testing?
+
+Unit Testing is the process of testing individual methods or classes independently to verify their expected behaviour.
+
+### Q3. What is Integration Testing?
+
+Integration Testing verifies whether multiple application components interact correctly with each other.
+
+### Q4. Difference between Unit Testing and Integration Testing?
+
+Unit Testing focuses on individual components in isolation, whereas Integration Testing focuses on interactions between multiple components.
+
+### Q5. What is Automation Testing?
+
+Automation Testing involves executing test cases using automated scripts and testing frameworks instead of manually executing every test.
+
+### Q6. Why do we need Mockito?
+
+Mockito helps isolate the class under test by creating mock dependencies and controlling their behaviour during unit testing.
+
+### Q7. What is Regression Testing?
+
+Regression Testing verifies that new code changes have not broken existing application functionality.
+
+### Q8. What is the AAA Pattern?
+
+AAA stands for Arrange, Act, and Assert. It provides a structured approach to writing readable and maintainable test cases.
+
+### Q9. Can we perform Unit Testing without Mockito?
+
+Yes. Mockito is not mandatory for unit testing. We can test classes without external dependencies or manually provide suitable test doubles.
+
+### Q10. Does 100% Code Coverage guarantee bug-free software?
+
+No. Code Coverage only indicates how much code was executed during tests. It does not guarantee that all business scenarios and edge cases were properly verified.
+
+---
+
+## 11. Common Mistakes
+
+1. Sirf happy-path test cases likhna.
+2. Negative scenarios ignore karna.
+3. Unit Testing aur Integration Testing ko same samajhna.
+4. Har dependency ko unnecessarily mock karna.
+5. Assertions ke bina test cases likhna.
+6. Sirf code coverage percentage par focus karna.
+7. Test cases ko independent na rakhna.
+
+---
+
+## 12. Hands-on Practice
+
+### Exercise 1 — Calculator
+
+Ek Calculator class create karo aur following methods test karo:
+
+- Addition
+- Subtraction
+- Multiplication
+- Division
+
+### Exercise 2 — User Validation
+
+Ek UserValidator class create karo:
+
+- Valid username.
+- Empty username.
+- Null username.
+- Invalid email.
+
+### Exercise 3 — Order Calculation
+
+Ek OrderCalculator class create karo:
+
+- Product price calculation.
+- Quantity calculation.
+- Discount calculation.
+- Zero quantity.
+- Negative quantity.
+
+**Objective:** JUnit 5 use karke test cases likhna aur AAA pattern follow karna.
+
+---
+
+## 13. Completion Checklist
+
+- [ ] Software Testing fundamentals understood.
+- [ ] Testing types understood.
+- [ ] Unit Testing understood.
+- [ ] Integration Testing understood.
+- [ ] Manual vs Automation Testing understood.
+- [ ] Regression Testing understood.
+- [ ] Test Case and Test Suite understood.
+- [ ] AAA Pattern understood.
+- [ ] JUnit and Mockito introduction understood.
+- [ ] Interview questions revised.
+- [ ] Hands-on exercises completed.
+
+---
+
+## 14. Key Takeaways
+
+1. Unit Testing individual components verify karti hai.
+2. Integration Testing multiple components ka interaction verify karti hai.
+3. JUnit 5 Java test execution ke liye use hota hai.
+4. Mockito dependencies ko isolate karne mein help karta hai.
+5. AAA pattern readable test cases likhne mein help karta hai.
+6. Code Coverage aur test quality same cheez nahi hain.
+
+---
+
+## 15. Next Topic
+
+**Topic 02 — JUnit 5 Fundamentals**
+
+Upcoming coverage:
+
+- JUnit 5 introduction.
+- JUnit 5 architecture.
+- Maven dependencies.
+- JUnit annotations.
+- Assertions.
+- Lifecycle methods.
+- Exception testing.
+- Parameterized tests.
+- Practical Java examples.
+
+**Previous:** None
+
+**Next:** [Topic 02 — JUnit 5 Fundamentals](../02-junit5-fundamentals/README.md)
